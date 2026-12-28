@@ -1,0 +1,25 @@
+[project]
+name = "ai-ready-module"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "paddleocr[all]>=3.8.0",
+    "paddlepaddle==3.2.2",
+    "pillow>=13.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["advanced_ocr/src/tests"]
+
+[tool.poe.tasks]
+app = "python main.py"
+test = "pytest -s -rs"
+
+[dependency-groups]
+dev = [
+    "poethepoet>=0.37.0",
+    "pytest>=9.2.0",
+]
