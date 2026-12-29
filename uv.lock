@@ -29,9 +29,11 @@ name = "ai-ready-module"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "httpx" },
     { name = "paddleocr", extra = ["all", "doc-parser"] },
     { name = "paddlepaddle" },
     { name = "pillow" },
+    { name = "pypdfium2" },
     { name = "tokenizers" },
 ]
 
@@ -43,9 +45,11 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "httpx", specifier = ">=0.29.0" },
     { name = "paddleocr", extras = ["all", "doc-parser"], specifier = ">=3.8.0" },
     { name = "paddlepaddle", specifier = "==3.2.2" },
     { name = "pillow", specifier = ">=13.0.0" },
+    { name = "pypdfium2", specifier = ">=5.16.1" },
     { name = "tokenizers", specifier = "<1.0" },
 ]
 

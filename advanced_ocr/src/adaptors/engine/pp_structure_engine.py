@@ -9,7 +9,7 @@ class PPStructureEngine:
             use_doc_orientation_classify=False,
             use_doc_unwarping=False,
             use_formula_recognition=False,
-            enable_mkldnn=False,
+            enable_mkldnn=True,
         )
 
     def extract(self, path: str) -> list[PageText]:
