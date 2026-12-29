@@ -4,22 +4,20 @@ import time
 logger = logging.getLogger("ocr")
 
 
-class MonitoredReading:
-    def __init__(self, reader):
-        self.reader = reader
+class MonitoredEngine:
+    def __init__(self, engine):
+        self.engine = engine
 
-    def read_document(self):
+    def extract(self, path):
+        nom = type(self.engine).__name__
         debut = time.perf_counter()
         try:
-            resultat = self.reader.read_document()
+            pages = self.engine.extract(path)
         except Exception as erreur:
-            logger.error("ocr_echec type=%s duree=%.2fs",
-                         type(erreur).__name__, time.perf_counter() - debut)
+            logger.error("ocr_echec moteur=%s type=%s duree=%.2fs",
+                         nom, type(erreur).__name__, time.perf_counter() - debut)
             raise
-
-        scores = [s for page in resultat for s in page["rec_scores"]]
-        confiance = sum(scores) / len(scores) if scores else 0.0
-        logger.info("ocr_succes duree=%.2fs pages=%d lignes=%d confiance=%.3f",
-                    time.perf_counter() - debut, len(resultat),
-                    len(scores), confiance)
-        return resultat
+        logger.info("ocr_succes moteur=%s duree=%.2fs pages=%d caracteres=%d",
+                    nom, time.perf_counter() - debut, len(pages),
+                    sum(len(p.text) for p in pages))
+        return pages

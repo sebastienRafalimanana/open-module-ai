@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "docling>=2.159.2",
     "httpx>=0.29.0",
     "paddleocr[all,doc-parser]>=3.8.0",
     "paddlepaddle==3.2.2",
@@ -20,6 +21,11 @@ testpaths = ["advanced_ocr/src/tests"]
 [tool.poe.tasks]
 app = "python main.py"
 test = "pytest -s -rs"
+up = "docker compose up -d --wait"
+down = "docker compose down"
+logs = "docker compose logs -f redis"
+worker = "celery -A advanced_ocr.src.adaptors.tasks.celery_app worker --pool=solo -l info"
+enqueue = "python enqueue.py"
 
 [dependency-groups]
 dev = [
