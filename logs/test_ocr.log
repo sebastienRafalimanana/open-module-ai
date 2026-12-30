@@ -1,3 +1,14 @@
 2026-12-29 09:47:08,203 INFO ocr_succes moteur=GlmEngine duree=350.84s pages=1 caracteres=1378
 2026-12-29 10:00:41,922 INFO ocr_succes moteur=GlmEngine duree=318.37s pages=1 caracteres=1378
 2026-12-29 11:05:35,320 INFO ocr_succes moteur=PPStructureEngine duree=92.78s pages=1 caracteres=3392
+2026-12-30 16:43:10,319 ERROR ocr_echec moteur=DoclingEngine type=ConversionError duree=253.67s
+2026-12-30 16:45:19,077 ERROR ocr_echec moteur=DoclingEngine type=ConversionError duree=15.01s
+2026-12-30 16:49:39,122 INFO ocr_succes moteur=DoclingEngine duree=67.74s pages=1 caracteres=5763
+2026-12-30 17:13:41,685 INFO ocr_succes moteur=DoclingEngine duree=63.45s pages=1 caracteres=5763
+2026-12-30 17:14:30,054 INFO ocr_succes moteur=DoclingEngine duree=48.32s pages=1 caracteres=5763
+2026-12-30 17:15:18,256 INFO ocr_succes moteur=DoclingEngine duree=48.19s pages=1 caracteres=5763
+2026-12-30 17:16:07,993 INFO ocr_succes moteur=DoclingEngine duree=49.71s pages=1 caracteres=5763
+2026-12-30 17:22:40,034 INFO ocr_succes moteur=DoclingEngine duree=52.69s pages=1 caracteres=5763
+2026-12-30 17:23:39,863 INFO ocr_succes moteur=DoclingEngine duree=59.76s pages=1 caracteres=1485
+2026-12-30 17:24:20,334 INFO ocr_succes moteur=DoclingEngine duree=40.42s pages=1 caracteres=1056
+2026-12-30 17:25:08,825 INFO ocr_succes moteur=DoclingEngine duree=48.47s pages=1 caracteres=1209

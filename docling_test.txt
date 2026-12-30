@@ -1,0 +1,115 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/ramsey/Bureau/AI-ready-module
+configfile: pyproject.toml
+plugins: Faker-40.83.0, anyio-4.16.0, huggingface_hub-2.8.0, langsmith-0.18.3
+collected 1 item
+
+advanced_ocr/src/tests/test_document_ocr.py Loading weights:   0%|          | 0/770 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 325/770 [00:00<00:00, 3232.60it/s]Loading weights:  84%|████████▍ | 649/770 [00:00<00:00, 2977.97it/s]Loading weights: 100%|██████████| 770/770 [00:00<00:00, 2962.28it/s]
+F
+
+=================================== FAILURES ===================================
+____________________________ test_ocr_lit_mon_image ____________________________
+advanced_ocr/src/tests/test_document_ocr.py:15: in test_ocr_lit_mon_image
+    pages = DocumentOCR(create_engine()).read_document(str(IMAGE))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+advanced_ocr/src/applications/document_ocr.py:9: in read_document
+    return self.engine.extract(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+advanced_ocr/src/adaptors/monitoring.py:15: in extract
+    pages = self.engine.extract(path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+advanced_ocr/src/adaptors/engine/docling_engine.py:11: in extract
+    document = self.converter.convert(path).document
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/pydantic/_internal/_validate_call.py:40: in wrapper_function
+    return wrapper(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/pydantic/_internal/_validate_call.py:137: in __call__
+    res = self.__pydantic_validator__.validate_python(pydantic_core.ArgsKwargs(args, kwargs))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/docling/document_converter.py:796: in convert
+    first_result = next(all_res, None)
+                   ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/docling/document_converter.py:905: in convert_all
+    raise ConversionError(
+E   docling.exceptions.ConversionError: Conversion failed for: invoice_1.webp with status: failure. Errors: Cannot use ``weights_only=True`` with a checkpoint that is not in the zipfile format, such as one saved before PyTorch 1.6 or with ``_use_new_zipfile_serialization=False``. If the file is from a trusted source, load it with ``weights_only=False`` and re-save it with ``torch.save``. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+------------------------------ Captured log call -------------------------------
+ERROR    docling.pipeline.standard_pdf_pipeline:standard_pdf_pipeline.py:419 Stage ocr failed for run 1: Cannot use ``weights_only=True`` with a checkpoint that is not in the zipfile format, such as one saved before PyTorch 1.6 or with ``_use_new_zipfile_serialization=False``. If the file is from a trusted source, load it with ``weights_only=False`` and re-save it with ``torch.save``. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+Traceback (most recent call last):
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/docling/pipeline/standard_pdf_pipeline.py", line 394, in _process_batch
+    processed_pages = self._run_model(good[0].conv_res, pages)
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/docling/pipeline/standard_pdf_pipeline.py", line 290, in _run_model
+    return self._model_call.result()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/ramsey/.local/share/uv/python/cpython-3.13.13-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/home/ramsey/.local/share/uv/python/cpython-3.13.13-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/ramsey/.local/share/uv/python/cpython-3.13.13-linux-x86_64-gnu/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/docling/pipeline/standard_pdf_pipeline.py", line 284, in <lambda>
+    lambda: list(self.model(conv_res, pages))
+            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/docling/models/stages/ocr/auto_ocr_model.py", line 240, in __call__
+    yield from self._engine(conv_res, page_batch)
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/docling/models/stages/ocr/rapid_ocr_model.py", line 800, in __call__
+    result = self._read(high_res_image)
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/docling/models/stages/ocr/rapid_ocr_model.py", line 852, in _read
+    result = self.reader(
+        numpy.asarray(image),
+    ...<2 lines>...
+        use_rec=self.options.use_rec,
+    )
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/rapidocr/main.py", line 118, in __call__
+    det_res, cls_res, rec_res, cropped_img_list = self.run_ocr_steps(img, op_record)
+                                                  ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/rapidocr/main.py", line 162, in run_ocr_steps
+    cropped_img_list, det_res = self.detect_and_crop(img, op_record)
+                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/rapidocr/main.py", line 350, in detect_and_crop
+    det_model = self._load_det_model()
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/rapidocr/main.py", line 131, in _load_det_model
+    self.text_det = TextDetector(self.cfg.Det)
+                    ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/rapidocr/ch_ppocr_det/main.py", line 47, in __init__
+    self.session = get_engine(cfg.engine_type)(cfg)
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/rapidocr/inference_engine/pytorch/main.py", line 22, in __init__
+    self.predictor = ModelLoader(cfg, self.device).predictor
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/rapidocr/inference_engine/pytorch/networks/main.py", line 23, in __init__
+    self.predictor = self._build_and_load_model(arch_config, model_path)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/rapidocr/inference_engine/pytorch/networks/main.py", line 66, in _build_and_load_model
+    state_dict = torch.load(model_path, map_location="cpu", weights_only=True)
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/torch/serialization.py", line 1621, in load
+    return _legacy_load(
+        opened_file,
+    ...<2 lines>...
+        **pickle_load_args,
+    )
+  File "/home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/torch/serialization.py", line 1653, in _legacy_load
+    raise pickle.UnpicklingError(
+    ...<5 lines>...
+    )
+_pickle.UnpicklingError: Cannot use ``weights_only=True`` with a checkpoint that is not in the zipfile format, such as one saved before PyTorch 1.6 or with ``_use_new_zipfile_serialization=False``. If the file is from a trusted source, load it with ``weights_only=False`` and re-save it with ``torch.save``. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+ERROR    ocr:monitoring.py:17 ocr_echec moteur=DoclingEngine type=ConversionError duree=15.01s
+=============================== warnings summary ===============================
+advanced_ocr/src/tests/test_document_ocr.py::test_ocr_lit_mon_image
+  /home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/pydantic/main.py:587: DeprecationWarning: `force_full_page_ocr` is deprecated; set `mode=OcrMode.FULL_PAGE` instead.
+    return self.__pydantic_serializer__.to_json(
+
+advanced_ocr/src/tests/test_document_ocr.py::test_ocr_lit_mon_image
+  /home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/docling/pipeline/standard_pdf_pipeline.py:643: DeprecationWarning: This field is deprecated. Use `generate_page_images=True` and call `TableItem.get_image()` to extract table images from page images.
+    or self.pipeline_options.generate_table_images
+
+advanced_ocr/src/tests/test_document_ocr.py::test_ocr_lit_mon_image
+  /home/ramsey/Bureau/AI-ready-module/.venv/lib/python3.13/site-packages/docling/models/stages/ocr/rapid_ocr_model.py:686: DeprecationWarning: deprecated
+    if self.options.rec_font_path is not None:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED advanced_ocr/src/tests/test_document_ocr.py::test_ocr_lit_mon_image - ...
+======================== 1 failed, 3 warnings in 21.78s ========================
