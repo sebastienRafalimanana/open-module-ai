@@ -12,3 +12,5 @@
 2026-12-30 17:23:39,863 INFO ocr_succes moteur=DoclingEngine duree=59.76s pages=1 caracteres=1485
 2026-12-30 17:24:20,334 INFO ocr_succes moteur=DoclingEngine duree=40.42s pages=1 caracteres=1056
 2026-12-30 17:25:08,825 INFO ocr_succes moteur=DoclingEngine duree=48.47s pages=1 caracteres=1209
+2027-01-02 17:03:42,670 ERROR ocr_echec moteur=GlmEngine type=HTTPStatusError duree=282.84s
+2027-01-02 17:19:04,412 INFO ocr_succes moteur=GlmEngine duree=286.16s pages=1 caracteres=1368

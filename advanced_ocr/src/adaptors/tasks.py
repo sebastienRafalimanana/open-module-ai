@@ -22,16 +22,17 @@ celery_app.conf.update(
 
 @worker_init.connect
 def preparer_logs(**_):
-    configure_logging("logs/test_ocr.log")
+    configure_logging()
 
 
 @lru_cache(maxsize=2)
-def get_engine(name: str | None = None):
+def get_engine(name: str):
     return create_engine(name)
 
 
-@celery_app.task(autoretry_for=(httpx.TransportError,),
-                 retry_backoff=True, max_retries=3)
-def read_document(path: str) -> list[dict]:
-    pages = DocumentOCR(get_engine()).read_document(path)
+@celery_app.task(
+    autoretry_for=(httpx.TransportError,), retry_backoff=True, max_retries=3
+)
+def read_document(path: str, engine_name: str = "glm") -> list[dict]:
+    pages = DocumentOCR(get_engine(engine_name)).read_document(path)
     return [asdict(page) for page in pages]

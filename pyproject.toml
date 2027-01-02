@@ -7,6 +7,7 @@ requires-python = ">=3.13"
 dependencies = [
     "celery[redis]>=5.7.0",
     "docling>=2.159.2",
+    "fastapi[standard]>=0.170.9",
     "httpx>=0.29.0",
     "onnxruntime>=1.32.0",
     "paddleocr[all,doc-parser]>=3.8.0",
@@ -22,15 +23,26 @@ testpaths = ["advanced_ocr/src/tests"]
 
 [tool.poe.tasks]
 app = "python main.py"
-test = "pytest -s -rs"
 up = "docker compose up -d --wait"
 down = "docker compose down"
+api = "uvicorn advanced_ocr.src.adaptors.api.app:create_app --factory --reload"
 logs = "docker compose logs -f redis"
 worker = "celery -A advanced_ocr.src.adaptors.tasks.celery_app worker --pool=solo -l info"
 enqueue = "python enqueue.py"
+format = "ruff format ."
+lint = "ruff check ."
+test = "pytest -s -rs"
+
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
 
 [dependency-groups]
 dev = [
     "poethepoet>=0.37.0",
     "pytest>=9.2.0",
+    "ruff>=0.17.8",
 ]
