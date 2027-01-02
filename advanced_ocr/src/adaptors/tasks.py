@@ -15,7 +15,7 @@ celery_app = Celery("ocr", broker=URL, backend=URL)
 celery_app.conf.update(
     task_acks_late=True,
     worker_prefetch_multiplier=1,
-    result_expires=3600,  # le texte reconnu reste 1 h dans Redis
+    result_expires=3600,
     broker_transport_options={"visibility_timeout": 3 * 3600},
 )
 
@@ -25,13 +25,13 @@ def preparer_logs(**_):
     configure_logging("logs/test_ocr.log")
 
 
-@lru_cache
-def get_engine():
-    return create_engine()
+@lru_cache(maxsize=2)
+def get_engine(name: str | None = None):
+    return create_engine(name)
 
 
 @celery_app.task(autoretry_for=(httpx.TransportError,),
                  retry_backoff=True, max_retries=3)
-def read_document(chemin: str) -> list[dict]:
-    pages = DocumentOCR(get_engine()).read_document(chemin)
+def read_document(path: str) -> list[dict]:
+    pages = DocumentOCR(get_engine()).read_document(path)
     return [asdict(page) for page in pages]
